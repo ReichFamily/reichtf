@@ -1216,11 +1216,15 @@ margin-right: auto;
 }
 .trinityaboutauthor {
 max-width:200px;
-margin:16px auto auto;
 }
 .aboutauthor {
-display: flow-root;
-margin:56px auto 46px;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+row-gap: 0rem;
+padding-block: 1rem;
+align-items: center;
+margin:26px auto 26px;
 }
 .littlegirlprayingmobile {
 display:block;
@@ -1949,7 +1953,7 @@ hyphens: none !important;
 display:flex;
 flex-direction:column;
 font-size: 1.0rem;
-margin:-26px auto 26px;
+margin:26px auto 26px;
 max-width:870px;
 text-align:center;
 justify-content:space-around;
@@ -2225,13 +2229,15 @@ margin-left:15px;
 }
 .trinityaboutauthor {
 max-width:200px;
-float:left;
-margin-top:20px;
-margin-right:15px;
 }
 .aboutauthor {
-display: flow-root;
-margin:56px auto 46px;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+row-gap: 0rem;
+padding-block: 1rem;
+align-items: center;
+margin:26px auto 26px;
 }
 .littlegirlprayingmobile {
 display:none;
@@ -2518,14 +2524,16 @@ float:right;
 margin-left:15px;
 }
 .trinityaboutauthor {
-max-width:180px;
-float:left;
-margin-top:20px;
-margin-right:15px;
+max-width:200px;
 }
 .aboutauthor {
-display: flow-root;
-margin:56px auto 46px;
+display: flex;
+flex-direction: row;
+column-gap: 1rem;
+justify-content: flex-start;
+padding-block: 1rem;
+align-items: center;
+margin:26px auto 26px;
 }
 .littlegirlprayingmobile {
 display:none;
@@ -3467,7 +3475,7 @@ hyphens: none !important;
 display:flex;
 flex-direction:column;
 font-size: 1.0rem;
-margin:-20px auto 26px;
+margin:26px auto 26px;
 max-width:870px;
 text-align:center;
 justify-content:space-around;
@@ -3643,13 +3651,15 @@ margin-left:15px;
 }
 .trinityaboutauthor {
 max-width:200px;
-float:left;
-margin-top:18px;
-margin-right:15px;
 }
 .aboutauthor {
-display: flow-root;
-margin:56px auto 46px;
+display: flex;
+flex-direction: row;
+column-gap: 1rem;
+justify-content: flex-start;
+padding-block: 1rem;
+align-items: center;
+margin:26px auto 26px;
 }
 .littlegirlprayingmobile {
 display:none;
