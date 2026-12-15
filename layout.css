@@ -1215,7 +1215,8 @@ margin-left: auto;
 margin-right: auto;
 }
 .trinityaboutauthor {
-max-width:200px;
+width:225px;
+flex-shrink: 0;
 }
 .aboutauthor {
 display: flex;
@@ -2228,7 +2229,8 @@ float:right;
 margin-left:15px;
 }
 .trinityaboutauthor {
-max-width:200px;
+width:225px;
+flex-shrink: 0;
 }
 .aboutauthor {
 display: flex;
@@ -2524,7 +2526,8 @@ float:right;
 margin-left:15px;
 }
 .trinityaboutauthor {
-max-width:200px;
+width:225px;
+flex-shrink: 0;
 }
 .aboutauthor {
 display: flex;
@@ -3650,7 +3653,8 @@ float:right;
 margin-left:15px;
 }
 .trinityaboutauthor {
-max-width:200px;
+width:225px;
+flex-shrink: 0;
 }
 .aboutauthor {
 display: flex;
