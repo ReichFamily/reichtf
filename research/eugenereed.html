@@ -355,6 +355,25 @@ style="-webkit-filter: drop-shadow(-5px 5px 5px #222);filter: drop-shadow(-5px 5
 
 <p>A home remembrance for immediate family is planned.</p>
 
+<div id="aboutauthor" class="titlelinesparagraphs aboutauthor">
+
+<div class="trinityaboutauthor">
+<div class="photolayout" style="border:none;">
+<img style="width:50%;" src="images/aboutauthora.png" alt="aboutauthor"/>
+<img style="width:50%;" src="images/aboutauthorb.png" alt="aboutauthor"/>
+<img style="width:50%;" src="images/aboutauthorc.png" alt="aboutauthor"/>
+<img style="width:50%;" src="images/aboutauthord.png" alt="aboutauthor"/>
+<img style="width:50%;" src="images/aboutauthore.png" alt="aboutauthor"/>
+<img style="width:50%;" src="images/aboutauthorf.png" alt="aboutauthor"/>
+<img style="width:50%;" src="images/aboutauthorg.png" alt="aboutauthor"/>
+<img style="width:50%;" src="images/aboutauthorh.png" alt="aboutauthor"/>
+</div>
+</div>
+
+<p><b>About the Author:</b> The <a href="https://reich.tf" target="_blank">Reich Family</a> is a Trinitarian religious organisation based in Denver Colorado with international chapters around the world. Certain aspects of our religious philosophies and practices are similar to those of the Roman Catholic Church and Judaism. Judaism is a respected religion that is closest to our own beliefs in its account of God, who we refer to as Almighty God. Our celebration of the Coming of Age is based on the Jewish bar mitzvah and bat mitzvah, derived from the Judaic interpretation of certain passages in the Torah and the Talmud. For more information about the Reich Family Trinitarian Religious Organisation, please visit our website at <a href="https://reich.tf" target="_blank">https://reich.tf</a>.</p>
+
+</div>
+
 <div style="text-align:center;">
 <div class="articlecopyright">Reich Family Research<br>Copyright 2024 All Rights Reserved</div>
 </div>
@@ -368,6 +387,18 @@ style="-webkit-filter: drop-shadow(-5px 5px 5px #222);filter: drop-shadow(-5px 5
 <p><a href="https://nap.nationalacademies.org/read/26492/chapter/51" target="_blank">National Academies Press, Memorial Tributes: Volume 24</a><br>EUGENE D. REED, 1919–2008, Elected in 1971<br>Written by C. Paul Robinson</p>
 
 <p><a href="https://www.legacy.com/us/obituaries/montereyherald/name/eugene-reed-obituary?id=7022993" target="_blank">Eugene D Reed Obituary - Monterey Herald from 15-17 Nov 2008</a></p>
+
+<p>Reich Family. <a href="https://reich.tf" target="_blank"><i>Reich Family Trinitarian Religious Organisation.</i></a> https://reich.tf. Accessed 17 Apr. 2026.</p>
+
+<p style="text-align:justify;"><a href="/#corporate-address"></a>The Reich Family non-profit corporation maintains its principal office at 110 16th Street Suite 1460, Denver Colorado 80202-5269. This address receives legal mail only. It does not receive general correspondence mail. Please see our UK mailing address below for general correspondence mail. Our corporate records, including Articles of Incorporation, bylaws, and financial statements, are maintained internally by the organisation.</p>
+
+<p style="text-align:center;"><a href="/#uk-address"></a>Our mailing address is <i>Reich Family, Unit 166301 PO Box 7169, Poole BH15 9EL, United Kingdom.</i></p>
+
+<p>Reich Family Nonprofit Corporation Registry. <i>Colorado Secretary of State</i>, State of Colorado, <a href="https://www.sos.state.co.us/biz/BusinessEntityDetail.do?masterFileId=20261456940" target="_blank">https://www.sos.state.co.us/biz/BusinessEntityDetail.do?masterFileId=20261456940</a>. Accessed 16 Apr. 2026.</p>
+
+<p>Our US Colorado phone number: (303) 565-5966 is dedicated to voice calls. This is a landline phone number so it can't receive SMS or text messages.<a href="/#call"></a></p>
+
+<p><a href="/#message"></a>You can message the Reich Family on <a href="https://m.me/TheReichFamily" target="_blank">Facebook</a>, <a href="https://ig.me/m/reichfamily1" target="_blank">Instagram</a>, or <a href="https://www.reddit.com/message/compose/?to=ReichFamily" target="_blank">Reddit</a>.</p>
 
 <p><a href="https://www.jewishgen.org" target="_blank">JewishGen - The Genealogical Research Division of the Museum of Jewish Heritage</a></p>
 
@@ -438,6 +469,259 @@ style="-webkit-filter: drop-shadow(-5px 5px 5px #222);filter: drop-shadow(-5px 5
 </div>
 
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function normalizeUrl(url) {
+    return url.replace(/\+/g, '%20').replace(/\/$/, '');
+  }
+
+  // Map URLs to source paragraphs
+  const urlToSourceMap = new Map();
+  const sourceParagraphs = document.querySelectorAll('div.sources p');
+  
+  for (let i = 0; i < sourceParagraphs.length; i++) {
+    const p = sourceParagraphs[i];
+    const a = p.querySelector('a');
+    if (a) {
+      urlToSourceMap.set(normalizeUrl(a.href), p);
+      p.style.scrollMarginTop = '15px';
+    }
+  }
+
+  // First pass: collect all occurrences
+  const urlInfo = new Map();
+  let nextNumber = 1;
+
+  const allLinks = document.querySelectorAll('body a[href^="http"], body a[href^="/"]');
+  
+  for (let i = 0; i < allLinks.length; i++) {
+    const link = allLinks[i];
+    if (link.closest('.sidebar')) continue;
+    if (link.closest('div.sources')) continue;
+
+    const url = normalizeUrl(link.href);
+    const sourceP = urlToSourceMap.get(url);
+    if (!sourceP) continue;
+
+    let info = urlInfo.get(url);
+    if (!info) {
+      info = {
+        number: nextNumber,
+        occurrences: [],
+        sourceP: sourceP
+      };
+      sourceP.id = 'source-' + nextNumber;
+      urlInfo.set(url, info);
+      nextNumber++;
+    }
+
+    const parent = link.closest('p, h1, h2, h3, h4, li, div:not(.sources)');
+    if (parent) {
+      info.occurrences.push({ link, parent });
+    }
+  }
+
+  // Second pass: create anchors, backlinks, superscripts
+  const urlInfoArray = Array.from(urlInfo.entries());
+  
+  for (let i = 0; i < urlInfoArray.length; i++) {
+    const [url, info] = urlInfoArray[i];
+    const sourceNumber = info.number;
+    const sourceP = info.sourceP;
+    const total = info.occurrences.length;
+    
+    // Initialize counter for this source
+    let visibleCounter = 0;
+
+    for (let j = 0; j < info.occurrences.length; j++) {
+      const occ = info.occurrences[j];
+      const link = occ.link;
+      const parent = occ.parent;
+      const occurrenceIndex = j + 1;
+      
+      if (link.offsetParent === null) continue;
+
+      // Create stable anchor before parent
+      const anchorId = `citation-location-${sourceNumber}-${occurrenceIndex}`;
+      if (parent && !document.getElementById(anchorId)) {
+        const anchor = document.createElement('span');
+        anchor.id = anchorId;
+        anchor.style.display = 'block';
+        anchor.style.position = 'relative';
+        parent.insertBefore(anchor, parent.firstChild);
+      }
+
+      // Create backlink
+      const backlink = document.createElement('a');
+      backlink.href = '#' + anchorId;
+      backlink.style.textDecoration = 'none';
+      backlink.style.marginLeft = '5px';
+      
+      // Add click handler for better scroll positioning
+      backlink.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Get the citation link element
+        let targetLink = link;
+        
+        // Calculate position with 4px margin from top
+        let rect = targetLink.getBoundingClientRect();
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        let targetPosition = rect.top + scrollTop - 4;
+        
+        // Smooth scroll to position
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'auto'
+        });
+      });
+
+      const arrowSpan = document.createElement('span');
+      arrowSpan.textContent = '↩';
+      arrowSpan.style.display = 'inline-block';
+      arrowSpan.style.transform = 'rotate(90deg)';
+      backlink.appendChild(arrowSpan);
+
+      // Use local counter instead of global
+      visibleCounter++;
+      const visibleNumber = visibleCounter;
+
+      if (total > 1) {
+        const sup = document.createElement('sup');
+        sup.textContent = '[' + visibleNumber + ']';
+        backlink.appendChild(sup);
+      }
+
+      if (!sourceP.querySelector(`a[href="#${anchorId}"]`)) {
+        sourceP.appendChild(backlink);
+      }
+
+      // Add superscript after link if missing
+let sibling = link.nextSibling;
+let hasSup = false;
+
+while (sibling) {
+  if (
+    sibling.nodeType === 3 &&
+    (
+      !sibling.textContent.trim() ||
+      /^[,:.]/.test(sibling.textContent.trim())
+    )
+  ) {
+    sibling = sibling.nextSibling;
+    continue;
+  }
+
+  if (
+    sibling.nodeName === 'SUP' &&
+    sibling.querySelector(`a[href="#source-${sourceNumber}"]`)
+  ) {
+    hasSup = true;
+  }
+
+  break;
+}
+
+
+      if (!hasSup) {
+        // Find the first non-whitespace text node after the link
+        let textNode = link.nextSibling;
+        while (textNode && textNode.nodeType === 3 && !textNode.textContent.trim()) {
+          textNode = textNode.nextSibling;
+        }
+        
+        if (textNode && textNode.nodeType === 3) {
+          let text = textNode.textContent;
+          let match = text.match(/^([,:.])/);
+          
+          if (match) {
+            // Found comma, colon, or period immediately after whitespace
+            let punctuation = match[1];
+            let restOfText = text.substring(1);
+            
+            // Update the text node to just contain the punctuation
+            textNode.textContent = punctuation;
+            
+            // Create space + superscript
+            let space = document.createTextNode(' ');
+            let sup = document.createElement('sup');
+            let supLink = document.createElement('a');
+            supLink.href = `#source-${sourceNumber}`;
+            supLink.textContent = `[${sourceNumber}]`;
+            supLink.style.color = '#990000';
+            sup.appendChild(supLink);
+            
+            // Insert space then sup after the punctuation
+            textNode.parentNode.insertBefore(space, textNode.nextSibling);
+            textNode.parentNode.insertBefore(sup, space.nextSibling);
+            
+            // If there's remaining text, insert it after the sup
+            if (restOfText) {
+              let restNode = document.createTextNode(restOfText);
+              textNode.parentNode.insertBefore(restNode, sup.nextSibling);
+            }
+          } else {
+            // No punctuation, use original spacing logic (space + sup)
+            link.insertAdjacentHTML(
+              'afterend',
+              ` <sup><a href="#source-${sourceNumber}" style="color: #990000;">[${sourceNumber}]</a></sup>`
+            );
+          }
+        } else {
+          // No text node after, use original spacing logic
+          link.insertAdjacentHTML(
+            'afterend',
+            ` <sup><a href="#source-${sourceNumber}" style="color: #990000;">[${sourceNumber}]</a></sup>`
+          );
+        }
+      }
+    }
+  }
+  
+  // Add source numbers to source paragraphs
+  const urlInfoArray2 = Array.from(urlInfo.entries());
+  for (let i = 0; i < urlInfoArray2.length; i++) {
+    const [url, info] = urlInfoArray2[i];
+    const sourceP = info.sourceP;
+    const sourceNumber = info.number;
+    
+    const firstItem = sourceP.firstElementChild;
+
+    const sourceNumberAlreadyExists =
+      firstItem &&
+      firstItem.nodeName === 'SUP' &&
+      firstItem.textContent.trim() === String(sourceNumber);
+
+    if (!sourceNumberAlreadyExists) {
+      const sup = document.createElement('sup');
+      sup.textContent = sourceNumber;
+      sup.style.color = '#990000';
+
+      sourceP.insertBefore(sup, sourceP.firstChild);
+      sourceP.insertBefore(
+        document.createTextNode(' '),
+        sup.nextSibling
+      );
+    }
+  }
+
+  
+  // Sort sources by number
+  const sourcesDiv = document.querySelector('div.sources');
+  if (sourcesDiv) {
+    let sourceParagraphs = Array.from(sourcesDiv.querySelectorAll('p'));
+    sourceParagraphs.sort((a, b) => {
+      let numA = parseInt(a.querySelector('sup')?.textContent || '0');
+      let numB = parseInt(b.querySelector('sup')?.textContent || '0');
+      return numA - numB;
+    });
+    for (let i = 0; i < sourceParagraphs.length; i++) {
+      sourcesDiv.appendChild(sourceParagraphs[i]);
+    }
+  }
+});
+</script>
 
 <script>
   (function() {
