@@ -1973,8 +1973,8 @@ line-height:1.6;
 align-items: center;
 justify-content: space-between;
 border:1px solid #555;
-border-width:0px 0px 1px 0px;
-margin:-13px auto 15px;
+border-width:0px 0px 0px 0px;
+margin:-13px auto auto;
 height:80px;
 }
 .titlecorners {
@@ -2452,6 +2452,16 @@ rotated mobile phones up to 1000px long into account. Inherits styles from:
 Mobile Layout and Tablet Layout. */
 @media only screen and (min-width:1024px) and (max-width:1024px) {
 
+.header {
+display: flex;
+line-height:1.6;
+align-items: center;
+justify-content: space-between;
+border:1px solid #555;
+border-width:0px 0px 1px 0px;
+margin:-13px auto 15px;
+height:80px;
+}
 .leftphoto {
 position: relative;
 max-width:700px;
