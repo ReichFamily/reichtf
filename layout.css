@@ -1457,9 +1457,8 @@ justify-content: center;
 }
 .leftphoto {
 position: relative;
-max-width:500px;
-float:left;
-margin-right:15px;
+margin-left:auto;
+margin-right:auto;
 }
 .rightphoto {
 position: relative;
