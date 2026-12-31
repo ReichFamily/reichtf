@@ -1902,15 +1902,13 @@ margin-right:auto;
 }
 .pkxmas {
 position:relative;
-float:right;
-max-width:500px;
-margin-left:15px;
+margin-left: auto;
+margin-right: auto;
 }
 .pksisters {
 position:relative;
-float:left;
-max-width:500px;
-margin-right:15px;
+margin-left: auto;
+margin-right: auto;
 }
 .holocaustreed {
 max-width: 450px;
@@ -2557,6 +2555,12 @@ justify-content: flex-start;
 padding-block: 1rem;
 align-items: center;
 margin:26px auto 26px;
+}
+.pksisters {
+position:relative;
+float:left;
+max-width:700px;
+margin-right:15px;
 }
 .littlegirlprayingmobile {
 display:none;
@@ -3462,7 +3466,7 @@ margin-left:15px;
 .pksisters {
 position:relative;
 float:left;
-max-width:800px;
+max-width:750px;
 margin-right:15px;
 }
 .holocaustreed {
