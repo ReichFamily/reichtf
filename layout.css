@@ -1872,9 +1872,8 @@ margin-right:15px;
 }
 .eugenereedright {
 position:relative;
-max-width: 450px;
-float:right;
-margin-left:15px;
+margin-left: auto;
+margin-right: auto;
 }
 .sylviaralyareinsch {
 position:relative;
@@ -2555,6 +2554,18 @@ justify-content: flex-start;
 padding-block: 1rem;
 align-items: center;
 margin:26px auto 26px;
+}
+.eugenereedright {
+position:relative;
+float:right;
+max-width:700px;
+margin-left:15px;
+}
+.pkxmas {
+position:relative;
+float:right;
+max-width:700px;
+margin-left:15px;
 }
 .pksisters {
 position:relative;
