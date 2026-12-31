@@ -1104,6 +1104,11 @@ position:relative;
 margin-left: auto;
 margin-right: auto;
 }
+.pksisters {
+position:relative;
+margin-left: auto;
+margin-right: auto;
+}
 .holocaustreed {
 margin-left: auto;
 margin-right: auto;
@@ -1896,6 +1901,12 @@ margin-left:auto;
 margin-right:auto;
 }
 .pkxmas {
+position:relative;
+float:right;
+max-width:500px;
+margin-left:15px;
+}
+.pksisters {
 position:relative;
 float:left;
 max-width:500px;
@@ -3443,6 +3454,12 @@ float:left;
 margin-right:15px;
 }
 .pkxmas {
+position:relative;
+float:right;
+max-width:800px;
+margin-left:15px;
+}
+.pksisters {
 position:relative;
 float:left;
 max-width:800px;
